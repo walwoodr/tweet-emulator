@@ -1,0 +1,137 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/*  This is where tweet css begins */
+
+.twitter-2007-body {
+  background: #9ae4e8
+    url(https://web.archive.org/web/20070114131237im_/http://twitter.com/images/bg.gif)
+    fixed no-repeat top left;
+  text-align: center;
+  font: 0.75em/1.5 Helvetica, Arial, sans-serif;
+  color: #333;
+  width: 100%;
+
+  a {
+    color: #0000ff;
+  }
+  #side {
+    background-color: #e0ff92;
+    border: 1px solid #87bc44;
+  }
+  #side .notify {
+    border: 1px solid #87bc44;
+  }
+  #side .actions {
+    border: 1px solid #87bc44;
+  }
+  h2.thumb,
+  h2.thumb a {
+    color: #000000;
+  }
+}
+.twitter-2000s-container {
+  width: 755px;
+  margin: 0 auto;
+  padding: 15px 0;
+  text-align: left;
+  position: relative;
+}
+
+.meta-2007 {
+  font-size: 0.8em;
+}
+.tweets-2000s {
+  td {
+    padding: 7px 3px;
+    vertical-align: middle;
+    padding-left: 22px;
+  }
+  text-align: left;
+  background: #fff;
+  padding-top: 1px;
+  margin: 0.5em 0;
+  padding: 0 10px 1em;
+  font-size: 1.2em;
+  line-height: 1.1;
+  width: 535px;
+  font-family: Helvetica, Arial, sans-serif;
+  tbody {
+    tr:nth-child(even) {
+      &.tweet-2007 {
+        background-color: #eef;
+      }
+    }
+    tr {
+      &.tweet-2008 {
+        border-bottom: 1px solid #ccc;
+      }
+    }
+  }
+}
+
+.username-2007 {
+  font-weight: bold;
+}
+
+.twitter-2008-body {
+  a {
+    color: #0000ff;
+  }
+  color: #000000;
+  background-color: #0d7cda;
+  background: #0d7cda
+    url(https://web.archive.org/web/20071025200505im_/http://s3.amazonaws.com/twitter_production/profile_background_images/32/OTHER-Lista_1280x1024.jpg)
+    fixed no-repeat top left;
+  h2.thumb,
+  h2.thumb a {
+    color: #000000;
+  }
+
+  .subpage #content {
+    padding-top: 11px;
+    background: url(https://web.archive.org/web/20071025200505im_/https://static.twitter.com/images/arr2.gif)
+      no-repeat 25px 0px;
+    margin-top: 6px;
+  }
+}
