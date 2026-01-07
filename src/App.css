@@ -43,6 +43,44 @@
 
 /*  This is where tweet css begins */
 
+.tabMenu {
+  text-align: center;
+  margin: 0 0 -8px;
+}
+.tabMenu li {
+  display: inline;
+  margin-left: -5px;
+}
+.tabMenu li a {
+  display: inline;
+  padding: 3px 20px 2px 20px;
+  background: #e6e6e6;
+  text-decoration: none;
+  color: #4c4c4c;
+  border: 1px solid #cecece;
+}
+.tabMenu li a:hover {
+  text-decoration: none;
+  color: black;
+  background: #999;
+}
+.tabMenu li.active a {
+  background: #fff;
+  color: #000;
+  border-bottom: 1px solid #fff;
+}
+.tab {
+  background: #fff;
+  padding: 3px;
+  border-top: 1px solid #cecece;
+}
+.tab #ad {
+  text-align: center;
+}
+.tab p {
+  text-indent: 1em;
+}
+
 .twitter-2007-body {
   background: #9ae4e8
     url(https://web.archive.org/web/20070114131237im_/http://twitter.com/images/bg.gif)
@@ -55,43 +93,30 @@
   a {
     color: #0000ff;
   }
-  #side {
-    background-color: #e0ff92;
-    border: 1px solid #87bc44;
-  }
-  #side .notify {
-    border: 1px solid #87bc44;
-  }
-  #side .actions {
-    border: 1px solid #87bc44;
-  }
-  h2.thumb,
-  h2.thumb a {
-    color: #000000;
-  }
 }
 .twitter-2000s-container {
   width: 755px;
   margin: 0 auto;
-  padding: 15px 0;
+  padding: 15px 1em;
   text-align: left;
   position: relative;
 }
 
-.meta-2007 {
+.meta-2007,
+.meta-2008 {
   font-size: 0.8em;
 }
 .tweets-2000s {
   td {
     padding: 7px 3px;
     vertical-align: middle;
-    padding-left: 22px;
   }
+  border-collapse: collapse;
   text-align: left;
   background: #fff;
   padding-top: 1px;
   margin: 0.5em 0;
-  padding: 0 10px 1em;
+  padding: 1em 10px;
   font-size: 1.2em;
   line-height: 1.1;
   width: 535px;
@@ -102,15 +127,16 @@
         background-color: #eef;
       }
     }
-    tr {
-      &.tweet-2008 {
-        border-bottom: 1px solid #ccc;
-      }
-    }
+  }
+}
+.tweet-2007 {
+  td {
+    padding-left: 22px;
   }
 }
 
-.username-2007 {
+.username-2007,
+.username-2008 {
   font-weight: bold;
 }
 
@@ -118,6 +144,7 @@
   a {
     color: #0000ff;
   }
+  font: 0.75em/1.5 Helvetica, Arial, sans-serif;
   color: #000000;
   background-color: #0d7cda;
   background: #0d7cda
@@ -133,5 +160,26 @@
     background: url(https://web.archive.org/web/20071025200505im_/https://static.twitter.com/images/arr2.gif)
       no-repeat 25px 0px;
     margin-top: 6px;
+  }
+}
+
+.twitter-2008-container {
+  padding: 25px 10px;
+  background: #fff;
+}
+
+.tweets-2008 {
+  border-top: 1px solid #bbb;
+}
+
+.tweet-2008 {
+  td {
+    border-bottom: 1px solid #bbb;
+  }
+
+  .thumb {
+    padding: 6px 5px 4px 4px;
+    width: 50px;
+    vertical-align: top;
   }
 }
