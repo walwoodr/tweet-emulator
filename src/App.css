@@ -45,7 +45,7 @@
 
 .tabMenu {
   text-align: center;
-  margin: 0 0 -8px;
+  margin: 0 0 -8px 0;
 }
 .tabMenu li {
   display: inline;
@@ -95,7 +95,49 @@
 
   a {
     color: #0000ff;
+    text-decoration: underline;
   }
+  #side div.msg {
+    padding: 10px 5px 10px 30px;
+    background: url(https://web.archive.org/web/20070217060225im_/http://twitter.com/images/girl.gif)
+      no-repeat 0% 50%;
+  }
+  #side {
+    background-color: #e0ff92;
+    border: 1px solid #87bc44;
+  }
+  #side {
+    float: right;
+    width: 162px;
+    padding: 12px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #87bc44;
+    background: #e0ff92;
+    background-color: rgb(224, 255, 146);
+    line-height: 1.2;
+  }
+  .list-2007 {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+  }
+}
+
+.notch {
+  position: relative;
+  top: -10px;
+  left: 20px;
+  margin: 0;
+  border-bottom: 10px solid #fff;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 0;
+  padding: 0;
+  width: 0;
+  height: 0;
+  font-size: 0;
+  line-height: 0;
 }
 .twitter-2000s-container {
   width: 755px;
@@ -122,7 +164,6 @@
   padding: 1em 10px;
   font-size: 1.2em;
   line-height: 1.1;
-  width: 535px;
   font-family: Helvetica, Arial, sans-serif;
   tbody {
     tr:nth-child(even) {
@@ -134,6 +175,9 @@
 }
 .tweet-2007 {
   td {
+    padding-left: 8px;
+  }
+  .author {
     padding-left: 22px;
   }
 }
@@ -148,18 +192,19 @@
     color: #0000ff;
   }
   font:
-    0.75em/1.5 Helvetica,
+    0.75em/1.5 "Lucida Grande",
+    Helvetica,
     Arial,
     sans-serif;
   color: #000000;
-  background-color: #0d7cda;
-  background: #0d7cda
-    url(https://web.archive.org/web/20071025200505im_/http://s3.amazonaws.com/twitter_production/profile_background_images/32/OTHER-Lista_1280x1024.jpg)
-    fixed no-repeat top left;
   h2.thumb,
   h2.thumb a {
     color: #000000;
   }
+
+  background: #9ae4e8
+    url(https://web.archive.org/web/20070114131237im_/http://twitter.com/images/bg.gif)
+    fixed no-repeat top left;
 
   .subpage #content {
     padding-top: 11px;
@@ -170,8 +215,10 @@
 }
 
 .twitter-2008-container {
-  padding: 25px 10px;
+  margin: 25px 10px;
   background: #fff;
+
+  padding: 0px 10px 15px;
 }
 
 .tweets-2008 {
@@ -235,4 +282,46 @@
 
 .imageLink-2008 {
   text-decoration: underline;
+}
+
+.section-header-2008 {
+  border-bottom: 2px solid #87bc44;
+  margin-bottom: 10px;
+  h1 {
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0;
+  }
+}
+.section-2008 {
+  .bio {
+    font-style: italic;
+    font-size: 12px;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0;
+  }
+  .stats {
+    li {
+      line-height: 1.4em;
+      text-align: right;
+      .label {
+        float: left;
+        font-weight: 400;
+      }
+      .numeric {
+        text-align: right;
+        font-family: "Georgia", "Serif";
+        font-size: 1.2em;
+      }
+    }
+  }
+  .section {
+    margin-bottom: 24px;
+  }
+  .label {
+    font-weight: 700;
+  }
 }

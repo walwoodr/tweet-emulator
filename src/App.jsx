@@ -1,18 +1,16 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import dayjs from "dayjs";
 import csvtoJson from "csvtojson";
+import { Tweet2007Era, Tweet2008Era, Tweet2009Era } from "./Tweets.jsx";
 
-const dateVar = ["PM"];
-const fromVar = ["web", "mobile", "im", "text", "twitterific"];
-
-const userAvatars = {
-  ilya_rozanov: "https://img.wattpad.com/cover/405712067-256-k667771.jpg",
-  ottawaGirl:
-    "https://images.unsplash.com/photo-1607821367633-57b0c6a038ec?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-  luvCanadaHockey:
-    "https://upload.wikimedia.org/wikipedia/en/thumb/5/5f/Hockey_Canada.svg/500px-Hockey_Canada.svg.png",
+const dateToTweet = {
+  "10-1-2008": Tweet2009Era,
+  "01-12-2008": Tweet2008Era,
+  "01-01-2005": Tweet2007Era,
 };
+
+const fromVar = ["web", "mobile", "im", "text", "twitterific", "computer"];
 
 const featuresByDate = {
   "01-01-2007": {
@@ -35,15 +33,6 @@ const featuresByDate = {
     hashtags: false,
     photos: false,
   },
-};
-
-const randomNumberInRange = () => {
-  // 👇️ Get the number between min (inclusive) and max (inclusive)
-  return Math.random() < 0.5 ? 0 : 1;
-};
-const randomNumber = (digits) => {
-  // 👇️ Get the number between min (inclusive) and max (inclusive)
-  return Math.random() * Math.pow(10, digits);
 };
 
 const tweetsData = [
@@ -73,6 +62,51 @@ const tweetsData = [
     source: "mobile",
   },
 ];
+const accountInfoData = {
+  2007: {
+    avatar: "https://img.wattpad.com/cover/405712067-256-k667771.jpg",
+    username: "ilya_rozanov",
+    name: "Ilya Rozanov",
+    location: "Moscow",
+    bio: "play hockey",
+    favorites: 2,
+    friends: "0",
+    followers: 2,
+    updates: 1,
+  },
+  2008: {
+    avatar: "https://img.wattpad.com/cover/405712067-256-k667771.jpg",
+    name: "Ilya Rozanov",
+    username: "ilya_rozanov",
+    location: "Moscow",
+    bio: "play hockey",
+    following: 12,
+    followers: 24,
+    favorites: 2,
+    updates: 190,
+  },
+  2009: {
+    avatar: "https://img.wattpad.com/cover/405712067-256-k667771.jpg",
+    name: "Ilya Rozanov",
+    username: "ilya_rozanov",
+    location: "Moscow",
+    bio: "play hockey",
+  },
+};
+
+const DefaultProfileImage = () => {
+  return (
+    <img
+      alt="o_-"
+      style={{
+        padding: "0 3px 2px 1px",
+      }}
+      height="24"
+      src="https://web.archive.org/web/20070218223636im_/http://twitter.com/images/default_profile_image_mini.gif?1171576425"
+      width="24"
+    />
+  );
+};
 
 const interpretText = (text, date) => {
   if (!text) {
@@ -114,8 +148,13 @@ const getTweets = async (csv) => {
 };
 
 function App() {
-  const [csv, setCsv] = useState(null);
+  const [csv, setCsv] = useState(localStorage.getItem("csv") || null);
+  const [accountInfo, setAccountInfo] = useState(
+    localStorage.getItem("accountInfo") || null,
+  );
+  const [hideTable, setHideTable] = useState(false);
   const [tweetsJson, setTweetsJson] = useState(tweetsData);
+  const [account, setAccount] = useState(accountInfoData);
 
   useEffect(() => {
     const fetchTweets = async () => {
@@ -124,181 +163,453 @@ function App() {
     };
     fetchTweets();
   }, [csv]);
-  console.log(tweetsJson);
+  useEffect(() => {
+    const fetchAccount = async () => {
+      const accountJson = accountInfo
+        ? await getTweets(accountInfo)
+        : accountInfoData;
+      setAccount(accountJson);
+    };
+    fetchAccount();
+  }, [accountInfo]);
+
+  const [firstTweet, ...restTweets] = tweetsJson;
 
   return (
     <div>
       <p>put csv below</p>
-      <textarea value={csv} onChange={(e) => setCsv(e.target.value)} />
+      <textarea
+        width="100%"
+        value={csv}
+        onChange={(e) => {
+          setCsv(e.target.value); // is this necessary?
+          localStorage.setItem("csv", e.target.value);
+        }}
+        style={{ width: "100%", height: "200px" }}
+      />
+      <p>put account info below</p>
+      <textarea
+        width="100%"
+        value={accountInfo}
+        onChange={(e) => {
+          setAccountInfo(e.target.value); // is this necessary?
+          localStorage.setItem("account", e.target.value);
+        }}
+        style={{ width: "100%", height: "200px" }}
+      />
+
+      <p>parsed tweets (and errors)</p>
+      <button onClick={() => setHideTable(!hideTable)}>
+        {hideTable ? "Show Table" : "Hide Table"}
+      </button>
+      {!hideTable && (
+        <table>
+          <thead>
+            <tr>
+              <td>username</td>
+              <td>text</td>
+              <td>date</td>
+              <td>image</td>
+              <td>source</td>
+              <td>inReplyTo</td>
+            </tr>
+          </thead>
+          <tbody>
+            {restTweets?.map((tweet, index) => {
+              if (tweet.text === "") {
+                return (
+                  <tr key={index}>
+                    <td style={{ backgroundColor: "#ddd" }}>break</td>
+                  </tr>
+                );
+              } else if (
+                tweet.text === undefined &&
+                tweet.username !== undefined
+              ) {
+                return (
+                  <tr key={index}>
+                    <td>interaction note</td>
+                    <td style={{ backgroundColor: "#aaa" }}>
+                      {tweet.username}
+                    </td>
+                  </tr>
+                );
+              } else {
+                return (
+                  <tr key={index}>
+                    <td>{tweet.username}</td>
+                    <td
+                      style={{
+                        backgroundColor:
+                          tweet.text?.length > 140 ? "red" : "transparent",
+                      }}
+                    >
+                      {tweet.text}
+                    </td>
+                    <td>{tweet.date}</td>
+                    <td>{tweet.image}</td>
+                    <td
+                      style={{
+                        backgroundColor: !fromVar.includes(tweet.source)
+                          ? "red"
+                          : "transparent",
+                      }}
+                    >
+                      {tweet.source}
+                    </td>
+                    <td>{tweet.inReplyTo}</td>
+                  </tr>
+                );
+              }
+            })}
+          </tbody>
+        </table>
+      )}
 
       <p>tweet examples</p>
       <div className="twitter-2007-body">
         <div className="twitter-2000s-container">
-          <table class="tweets-2000s">
-            <tbody>
-              {tweetsJson?.map((tweet, index) => (
-                <Tweet2007Era
-                  key={index}
-                  username={tweet.username}
-                  text={interpretText(tweet.text, tweet.date)}
-                  date={tweet.date}
-                  source={tweet.source}
-                  inReplyTo={tweet.inReplyTo}
-                />
-              ))}
-            </tbody>
-          </table>
+          <img
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              paddingTop: 15,
+            }}
+            src="https://web.archive.org/web/20070218223636im_/http://twitter.com/images/twitter.png?1171576425"
+          />
+          <div>
+            <div
+              style={{
+                display: "flex",
+                gap: "20px",
+                flexDirection: "row",
+                alignItems: "flex-start",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "20px",
+                }}
+              >
+                <h2
+                  style={{
+                    fontSize: "3em",
+                    fontWeight: "normal",
+                    margin: 0,
+                    marginTop: 15,
+                  }}
+                >
+                  <img
+                    src={account[2007].avatar}
+                    alt="avatar"
+                    style={{
+                      margin: "0 0 6px 0",
+                      width: "54px",
+                      height: "54px",
+                      verticalAlign: "middle",
+                      border: "1px solid #999",
+                    }}
+                  />{" "}
+                  {account[2007].username}
+                </h2>
+                <div
+                  className="user-2007-desc"
+                  style={{ backgroundColor: "#fff" }}
+                >
+                  <div className="notch" />
+                  <p
+                    className="user-desc-text"
+                    style={{
+                      margin: 0,
+                      marginTop: "-10px",
+                      display: "block",
+                      background: "#fff",
+                      fontSize: "2.12em",
+                      lineHeight: "1.2em",
+                      padding: "7px",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    {firstTweet.text}
+                  </p>
+                  <p
+                    class="meta"
+                    style={{
+                      margin: 0,
+                      fontSize: ".98em",
+                      textAlign: "right",
+                      padding: "2px 7px",
+                      fontWeight: "normal",
+                    }}
+                  >
+                    <a>
+                      {dayjs(firstTweet.date, "DD-MM-YYYY").format(
+                        "MMM D, YYYY",
+                      )}{" "}
+                      from {firstTweet.source}
+                    </a>
+                  </p>
+                </div>
+                <div>
+                  <ul class="tabMenu" style={{ textAlign: "right" }}>
+                    <li>
+                      <a
+                        style={{
+                          color: "blue",
+                          textDecoration: "underline",
+                          border: "none",
+                          backgroundColor: "#eee",
+                        }}
+                      >
+                        With Friends (24h)
+                      </a>
+                    </li>
+                    <li class="active" style={{ marginLeft: 4 }}>
+                      <a style={{ border: "none" }}>Previous</a>
+                    </li>
+                  </ul>
+                  <table class="tweets-2000s">
+                    <tbody>
+                      {restTweets?.map((tweet, index) => (
+                        <Tweet2007Era
+                          key={index}
+                          username={tweet.username}
+                          text={interpretText(tweet.text, tweet.date)}
+                          date={tweet.date}
+                          source={tweet.source}
+                          inReplyTo={tweet.inReplyTo}
+                        />
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div id="side">
+                {/* TODO: needs more styling, see
+               https://web.archive.org/web/20070218223636/http://twitter.com/stevej */}
+                <div class="msg">
+                  About{" "}
+                  <strong style={{ fontSize: "16.8px" }}>
+                    {account[2007].username}
+                  </strong>
+                </div>
+                <ul class="list-2007">
+                  <li>Name: {account[2007].name}</li>
+                  <li>
+                    Bio: <olb>{account[2007].bio}</olb>
+                  </li>
+                  <li>Location: {account[2007].location}</li>
+                  {account[2007].web && (
+                    <li>
+                      Web: <a>{account[2007].web}</a>
+                    </li>
+                  )}
+                </ul>
+                <ul className="list-2007">
+                  <li>
+                    <a>{account[2007].favorites || "▯"} Favorites</a>
+                  </li>
+                  <li>{account[2007].friends || "▯"} Friends</li>
+                  <li>{account[2007].followers || "▯"} Followers</li>
+                  <li>{account[2007].updates || "▯"} Updates</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div className="twitter-2008-body">
         <div className="twitter-2000s-container">
-          <div className="twitter-2008-container">
-            <ul class="tabMenu">
-              <li>
-                <a>With Others</a>
-              </li>
-              <li class="active">
-                <a>Previous</a>
-              </li>
-            </ul>
-            <table class="tweets-2000s">
-              <tbody class="tweets-2008">
-                {tweetsJson?.map((tweet, index) => (
-                  <Tweet2008Era
-                    key={index}
-                    username={tweet.username}
-                    text={interpretText(tweet.text, tweet.date)}
-                    date={tweet.date}
-                    source={tweet.source}
-                    image={tweet.image}
-                    inReplyTo={tweet.inReplyTo}
-                  />
-                ))}
-              </tbody>
-            </table>
+          <img
+            style={{
+              display: "flex",
+              alignItems: "flex-start",
+              paddingTop: 15,
+            }}
+            src="https://web.archive.org/web/20070218223636im_/http://twitter.com/images/twitter.png?1171576425"
+          />
+          <div style={{ display: "flex", gap: "20px", flexDirection: "row" }}>
+            <div className="twitter-2008-container">
+              <div className="notch" />
+              <div>
+                <h2
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    fontSize: "33.6px",
+                    fontWeight: "700",
+                    margin: 0,
+                    marginTop: 15,
+                    gap: "20px",
+                  }}
+                >
+                  <img
+                    src={account[2007].avatar}
+                    alt="avatar"
+                    style={{
+                      margin: "0 0 6px 0",
+                      width: "73px",
+                      height: "73px",
+                      verticalAlign: "middle",
+                      border: "1px solid #999",
+                    }}
+                  />{" "}
+                  <span style={{ marginTop: "-10px" }}>
+                    {account[2007].username}
+                  </span>
+                </h2>
+                <div
+                  className="user-2007-desc"
+                  style={{ backgroundColor: "#fff" }}
+                >
+                  <div className="notch" />
+                  <p
+                    style={{
+                      margin: 0,
+                      marginTop: "-10px",
+                      display: "block",
+                      background: "#fff",
+                      fontSize: "25.44px",
+                      lineHeight: "1.2em",
+                      padding: "7px 0",
+                      fontWeight: "400",
+                    }}
+                  >
+                    {firstTweet.text}
+                  </p>
+                  <p
+                    class="meta"
+                    style={{
+                      margin: 0,
+                      fontSize: ".98em",
+                      padding: "2px 0",
+                      fontWeight: "normal",
+                    }}
+                  >
+                    <a>
+                      {dayjs(firstTweet.date, "DD-MM-YYYY").format(
+                        "MMM D, YYYY",
+                      )}{" "}
+                    </a>
+                    <span> from {firstTweet.source}</span>
+                  </p>
+                </div>
+                <ul class="tabMenu" style={{ marginTop: "20px" }}>
+                  <li>
+                    <a>With Others</a>
+                  </li>
+                  <li class="active">
+                    <a>Previous</a>
+                  </li>
+                </ul>
+                <table class="tweets-2000s">
+                  <tbody class="tweets-2008">
+                    {restTweets?.map((tweet, index) => (
+                      <Tweet2008Era
+                        key={index}
+                        username={tweet.username}
+                        text={interpretText(tweet.text, tweet.date)}
+                        date={tweet.date}
+                        source={tweet.source}
+                        image={tweet.image}
+                        inReplyTo={tweet.inReplyTo}
+                      />
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div>
+              <div
+                class="section-2008"
+                style={{
+                  backgroundColor: "#e0ff92",
+                  border: "1px solid #87bc44",
+                  marginTop: "25px",
+                  padding: "12px",
+                  width: "162px",
+                }}
+              >
+                <div className="section">
+                  <div className="section-header-2008">
+                    <h1>About</h1>
+                  </div>
+
+                  <ul class="bio">
+                    <li>
+                      <span class="label">Name</span>{" "}
+                      <span class="fn">{account[2008].username}</span>
+                    </li>
+                    <li>
+                      <span class="label">Location</span>{" "}
+                      <span class="adr">{account[2008].location}</span>
+                    </li>
+                    <li>
+                      <span class="label">Bio</span>{" "}
+                      <span class="adr">{account[2008].bio}</span>
+                    </li>
+                    {account[2008].web && (
+                      <li>
+                        <span class="label">Web</span>{" "}
+                        <a class="url">{account[2008].web}</a>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+
+                <div className="section">
+                  <div className="section-header-2008">
+                    <h1>Stats</h1>
+                  </div>
+                  <ul className="stats">
+                    <li>
+                      <a className="label">Following</a>
+                      <span className="numeric">
+                        {account[2008].following || "▯"}
+                      </span>
+                    </li>
+                    <li>
+                      <span className="label">Followers</span>
+                      <span className="numeric">
+                        {account[2008].followers || "▯"}
+                      </span>
+                    </li>
+                    <li>
+                      <a className="label">Favorites</a>
+                      <span className="numeric">
+                        {account[2008].favorites || "▯"}
+                      </span>
+                    </li>
+                    <li>
+                      <a className="label">Updates</a>
+                      <span className="numeric">
+                        {account[2008].updates || "▯"}
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="section">
+                  <div class="section-header-2008">
+                    <h1>Following</h1>
+                  </div>
+                  <div>
+                    {new Array(account[2008].following || 200)
+                      .fill("")
+                      .map(() => (
+                        <DefaultProfileImage />
+                      ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   );
 }
-
-const Tweet2007Era = ({ text, username, date, inReplyTo, source = "web" }) => {
-  // const [num] = useState(randomNumberInRange());
-
-  return (
-    <tr class="tweet-2007">
-      <td>
-        <bold class="username-2007">
-          <a>{username}</a>
-        </bold>
-        {` `}
-        {text}
-        {` `}
-        <span class="meta-2007">
-          <a>
-            ▯▯:▯▯ {"PM "}
-            {dayjs(date, "DD-MM-YYYY").format("MMM D, YYYY")}
-          </a>
-          {` `}
-          from {source} {inReplyTo && <a>in reply to {inReplyTo}</a>}
-        </span>
-      </td>
-    </tr>
-  );
-};
-const Tweet2008Era = ({
-  text,
-  username,
-  date,
-  inReplyTo,
-  image,
-  source = "web",
-}) => {
-  const [num] = useState(randomNumber(4));
-
-  return (
-    <tr class="tweet-2008">
-      <td class="thumb vcard author">
-        <a>
-          <img
-            width="48px"
-            height="48px"
-            class="photo fn"
-            id="profile-image"
-            src={
-              userAvatars[username] ||
-              "https://web.archive.org/web/20071025200505im_/http://s3.amazonaws.com/twitter_production/profile_images/14630262/aaron_g_normal.jpg"
-            }
-          />
-        </a>
-      </td>
-      <td>
-        <bold class="username-2008">
-          <a>{username}</a>
-        </bold>
-        {` `}
-        {text}
-        {` `}
-        {image && (
-          <>
-            <a className="imageLink-2008">
-              {"bit.ly/" + Math.floor(num)}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="10px"
-                height="10px"
-                viewBox="0 0 24 24"
-                fill="none"
-              >
-                <g id="Interface / External_Link">
-                  <path
-                    id="Vector"
-                    d="M10.0002 5H8.2002C7.08009 5 6.51962 5 6.0918 5.21799C5.71547 5.40973 5.40973 5.71547 5.21799 6.0918C5 6.51962 5 7.08009 5 8.2002V15.8002C5 16.9203 5 17.4801 5.21799 17.9079C5.40973 18.2842 5.71547 18.5905 6.0918 18.7822C6.5192 19 7.07899 19 8.19691 19H15.8031C16.921 19 17.48 19 17.9074 18.7822C18.2837 18.5905 18.5905 18.2839 18.7822 17.9076C19 17.4802 19 16.921 19 15.8031V14M20 9V4M20 4H15M20 4L13 11"
-                    stroke="#555"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                </g>
-              </svg>
-            </a>
-          </>
-        )}
-        {` `}
-
-        <span class="meta-2008">
-          <a>
-            ▯▯:▯▯ {"PM "}
-            {dayjs(date, "DD-MM-YYYY").format("MMM D, YYYY")}
-          </a>
-          {` `}
-          from {source} {inReplyTo && <a>in reply to {inReplyTo}</a>}
-        </span>
-      </td>
-
-      {image && (
-        <div class="image-2008">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            stroke-width="3"
-            fill="none"
-            viewBox="0 0 64 64"
-            height="20px"
-            width="20px"
-            stroke="#999"
-          >
-            <path
-              d="M39.75,19l-4.92-3.68,4.79-2.84L35.38,7.74H52.16V43.4L40.21,56.26H14.55V7.74H26.68l3.7,4-3.27,3.91,4.54,4-3.84,9.25a.1.1,0,0,0,.14.13Z"
-              stroke-linecap="round"
-            />
-            <polyline points="40.19 56.26 40.21 43.4 52.16 43.4" />
-          </svg>
-          <p>{image}</p>
-        </div>
-      )}
-    </tr>
-  );
-};
 
 export default App;
