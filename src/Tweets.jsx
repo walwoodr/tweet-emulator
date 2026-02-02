@@ -14,6 +14,7 @@ const userAvatars = {
   ilya_rozanov: "https://img.wattpad.com/cover/405712067-256-k667771.jpg",
   ottawaGirl:
     "https://images.unsplash.com/photo-1607821367633-57b0c6a038ec?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+  espn: "https://espnpressroom.com/us/photos/galleries/2018/04/02/espn-and-espn-app-logos/app-icon-ios/",
   luvCanadaHockey:
     "https://upload.wikimedia.org/wikipedia/en/thumb/5/5f/Hockey_Canada.svg/500px-Hockey_Canada.svg.png",
 };
@@ -162,11 +163,12 @@ export const Tweet2009Era = ({
   inReplyTo,
   image,
   source = "web",
+  version,
 }) => {
   const [num] = useState(randomNumber(4));
 
   return (
-    <tr class="tweet-2008">
+    <tr class="tweet">
       <td class="thumb vcard author">
         <a>
           <img
@@ -215,14 +217,25 @@ export const Tweet2009Era = ({
         )}
         {` `}
 
-        <span class="meta-2008">
-          <a>
-            ▯▯:▯▯ {"PM "}
-            {dayjs(date, "DD-MM-YYYY").format("MMM D, YYYY")}
-          </a>
-          {` `}
-          from {source} {inReplyTo && <a>in reply to {inReplyTo}</a>}
-        </span>
+        {version === 1 ? (
+          <span class="meta">
+            <a>
+              ▯▯:▯▯ {"PM "}
+              {dayjs(date, "DD-MM-YYYY").format("MMM D, YYYY")}
+            </a>
+            {` `}
+            from {source} {inReplyTo && <a>in reply to {inReplyTo}</a>}
+          </span>
+        ) : (
+          <p class="meta-2">
+            <a>
+              ▯▯:▯▯ {"PM "}
+              {dayjs(date, "DD-MM-YYYY").format("MMM D, YYYY")}
+            </a>
+            {` `}
+            from {source} {inReplyTo && <a>in reply to {inReplyTo}</a>}
+          </p>
+        )}
       </td>
 
       {image && (
