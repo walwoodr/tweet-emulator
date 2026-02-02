@@ -4,7 +4,7 @@ import dayjs from "dayjs";
 import csvtoJson from "csvtojson";
 import { Era2007 } from "./Era2007.jsx";
 import { Era2008 } from "./Era2008.jsx";
-import { Era2009 } from "./Era2009.jsx";
+import { Era2009Tweets } from "./Era2009.jsx";
 
 // const dateToTweet = {
 //   "10-1-2008": Tweet2009Era,
@@ -270,14 +270,14 @@ function App() {
         account={account}
         interpretText={interpretText}
       />
-      <Era2009
+      <Era2009Tweets
         firstTweet={firstTweet}
         restTweets={restTweets}
         account={account}
         interpretText={interpretText}
         version={1}
       />
-      <Era2009 // this commences in May 2009
+      <Era2009Tweets // this commences in May 2009
         version={2}
         firstTweet={firstTweet}
         restTweets={restTweets}

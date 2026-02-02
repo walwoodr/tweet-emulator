@@ -20,13 +20,22 @@ const userAvatars = {
 };
 
 export const Tweet2007Era = ({
-  text,
   username,
+  text,
   date,
   inReplyTo,
   source = "web",
 }) => {
   // const [num] = useState(randomNumberInRange());
+  if (!text && username) {
+    return (
+      <tr class="tweet-2007">
+        <td colSpan={2} className="interaction-note">
+          ({username})
+        </td>
+      </tr>
+    );
+  }
 
   return (
     <tr class="tweet-2007">
@@ -72,6 +81,15 @@ export const Tweet2008Era = ({
   source = "web",
 }) => {
   const [num] = useState(randomNumber(4));
+  if (!text && username) {
+    return (
+      <tr class="tweet-2008">
+        <td colSpan={2} className="interaction-note">
+          ({username})
+        </td>
+      </tr>
+    );
+  }
 
   return (
     <tr class="tweet-2008">
@@ -166,6 +184,15 @@ export const Tweet2009Era = ({
   version,
 }) => {
   const [num] = useState(randomNumber(4));
+  if (!text && username) {
+    return (
+      <tr class="tweet">
+        <td colSpan={2} className="interaction-note">
+          ({username})
+        </td>
+      </tr>
+    );
+  }
 
   return (
     <tr class="tweet">

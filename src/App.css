@@ -40,18 +40,20 @@
 .read-the-docs {
   color: #888;
 }
+#active-tab {
+  background: #fff;
+  color: #000;
+  border-bottom: 1px solid #fff;
+}
 
 .tabMenu {
   text-align: center;
   margin: 0 0 -8px 0;
+
   li {
     display: inline;
     margin-left: -5px;
-    .active a {
-      background: #fff;
-      color: #000;
-      border-bottom: 1px solid #fff;
-    }
+
     a {
       display: inline;
       padding: 3px 20px 2px 20px;
@@ -338,6 +340,16 @@
   .section {
     margin-bottom: 24px;
   }
+}
+
+.interaction-note {
+  font-style: italic;
+  font-size: 0.9em;
+  color: #666;
+  font-weight: 700;
+  padding: 10px 0;
+  text-align: center;
+  height: 40px;
 }
 
 .section-2009 {
